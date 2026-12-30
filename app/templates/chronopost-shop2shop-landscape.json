@@ -1,0 +1,12 @@
+{
+  "name": "Chronopost Shop2Shop / Chrono Relais Europe, landscape page (Leboncoin, Vinted)",
+  "page": "landscape",
+  "barcodes": [
+    {"type": "Code128", "length": 28, "x": 0.795, "y": 0.755, "angle": 0},
+    {"type": "Aztec", "length": 0, "x": 0.915, "y": 0.46, "angle": 0}
+  ],
+  "labels": [
+    {"box": [0.5, 0, 1, 1], "rotate": 0}
+  ],
+  "equivalent": ["chronopost-chrono-relais-portrait"]
+}

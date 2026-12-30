@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4x6 label templates</title>
+<style>
+:root { color-scheme: light dark; --bg: #f6f6f4; --card: #fff; --text: #1d1d1b; --soft: #66665f; --line: #d9d9d3; --accent: #0b63ce; --on: #fff;
+  --ok: #17733a; --bad: #b3261e; --warn: #8a5300; }
+@media (prefers-color-scheme: dark) { :root { --bg: #171716; --card: #222220; --text: #ededea; --soft: #a5a59d; --line: #3b3b37; --accent: #6aa9ff;
+  --on: #10233c; --ok: #6fd08f; --bad: #ff9a92; --warn: #f0b35c; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, sans-serif; }
+header, main { max-width: 1180px; margin: auto; padding: 16px 20px; }
+header { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; }
+h1 { font-size: 1.25rem; margin: 0; flex: 1 1 auto; }
+h2 { font-size: 1.05rem; margin: 0 0 10px; }
+p { margin: 0 0 10px; }
+.soft { color: var(--soft); font-size: .9rem; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 18px; }
+button, .file { font: inherit; padding: 7px 14px; border-radius: 7px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; }
+button.main, .file { background: var(--accent); color: var(--on); border-color: var(--accent); }
+button:disabled { opacity: .45; cursor: default; }
+:focus-visible, .file:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+input[type=text] { font: inherit; width: 100%; padding: 8px 10px; border-radius: 7px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+#drop { border: 2px dashed var(--line); text-align: center; padding: 34px 16px; }
+#drop.over { border-color: var(--accent); }
+.file input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.file { display: inline-block; position: relative; }
+#editor { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 820px) { #editor { grid-template-columns: minmax(0, 1fr); } }
+[hidden] { display: none !important; }
+#sheet { position: relative; line-height: 0; border: 1px solid var(--line); overflow: hidden; background: #fff; user-select: none; -webkit-user-select: none; }
+#sheet img { width: 100%; pointer-events: none; }
+.frame { position: absolute; border: 2px solid #0b63ce; background: rgba(11, 99, 206, .08); cursor: move; touch-action: none; }
+.frame.off { border-style: dashed; opacity: .6; }
+.frame i { position: absolute; z-index: 3; width: 22px; height: 22px; margin: -11px; touch-action: none; }
+.frame i::after { content: ""; position: absolute; inset: 5px; background: #0b63ce; border: 2px solid #fff; border-radius: 3px; }
+.frame.off i { display: none; }
+.frame b { position: absolute; font: 600 12px/18px system-ui, sans-serif; padding: 0 7px; background: #0b63ce; color: #fff; border-radius: 4px; white-space: nowrap; }
+.frame b.t { top: 4px; left: 50%; transform: translateX(-50%); } .frame b.b { bottom: 4px; left: 50%; transform: translateX(-50%); }
+.frame b.l { left: 4px; top: 50%; transform: translateY(-50%); } .frame b.r { right: 4px; top: 50%; transform: translateY(-50%); }
+.code { position: absolute; transform: translate(-50%, -50%); font: 600 12px/20px system-ui, sans-serif; padding: 0 8px; border-radius: 11px; border: 2px solid #17733a;
+  background: #17733a; color: #fff; white-space: nowrap; z-index: 2; }
+.code[aria-pressed=false] { background: #fff; color: #555; border-color: #999; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+#previews { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+#previews img { width: min(100%, 260px); border: 1px solid var(--line); background: #fff; }
+#previews.busy { opacity: .45; }
+#messages { list-style: none; margin: 0 0 12px; padding: 0; }
+.bad { color: var(--bad); } .ok { color: var(--ok); } .warn { color: var(--warn); }
+#list { list-style: none; margin: 0; padding: 0; }
+#list li { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); }
+#list span { flex: 1 1 260px; }
+#list small { color: var(--soft); }
+label { display: block; font-weight: 600; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1 data-t="title"></h1>
+  <span id="status" class="soft"></span>
+  <button id="lang" type="button"></button>
+</header>
+<main>
+  <section id="drop" class="card">
+    <p data-t="drop"></p>
+    <span class="file" ><label style="margin:0;font-weight:inherit;cursor:pointer"><span data-t="choose"></span><input id="file" type="file" accept="application/pdf,.pdf"></label></span>
+    <p class="soft" style="margin:12px 0 0" data-t="privacy"></p>
+  </section>
+  <p id="notice" role="status"></p>
+  <section id="editor" hidden>
+    <div class="card">
+      <h2 data-t="step1"></h2>
+      <p class="soft" data-t="help"></p>
+      <div id="sheet"><img id="page" alt=""></div>
+      <div class="bar">
+        <button id="turn" type="button" data-t="turn"></button>
+        <button id="add" type="button" data-t="add"></button>
+        <button id="remove" type="button" data-t="remove"></button>
+        <button id="next" type="button" data-t="next"></button>
+      </div>
+    </div>
+    <div class="card">
+      <h2 data-t="step2"></h2>
+      <div id="previews"></div>
+      <ul id="messages" aria-live="polite"></ul>
+      <label for="name" data-t="name"></label>
+      <input id="name" type="text" maxlength="80" autocomplete="off">
+      <div class="bar"><button id="save" class="main" type="button" data-t="save"></button></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2 data-t="list"></h2>
+    <p class="soft" data-t="share"></p>
+    <ul id="list"></ul>
+  </section>
+</main>
+<script>
+"use strict";
+const TEXT = {
+  en: {
+    title: "4x6 label templates", drop: "Drop a shipping label here (PDF, full page)", choose: "Choose a PDF",
+    privacy: "The label is read on your own machine and is not kept. Only the position of the barcodes and of the frame is saved.",
+    step1: "1. Place the frame on the label", step2: "2. Check, name and save", top: "top",
+    help: "Move the frame or its handles (or use the arrow keys, with Shift to resize). Click a barcode to use it or not to recognise this label: green ones are used.",
+    turn: "Turn the label", add: "Add a second label", remove: "Remove this frame", next: "Next page", name: "Name (carrier, web site, country)", save: "Save",
+    list: "Templates", share: "Download a template to share it: it contains no address, only positions.", builtin: "included", yours: "yours", replaces: "yours, replaces the included one",
+    download: "Download", remove2: "Delete", sure: "Delete this template?", test: "Test mode: nothing is printed", print: "Printing is on",
+    ready: "printer connected", absent: "printer not found", reading: "Reading the page...", saved: "Saved. This label is now cropped by itself when you print it.",
+    known: "Already recognised: {0}. You can adjust it.", fresh: "Unknown label. Check the proposed frame.", nocodes: "No barcode found on this page: this label cannot be recognised, it will always be printed whole and reduced.",
+    good: "The barcodes can still be read after the cut.", noname: "Give it a name to save it.",
+    e: { no_barcode: "Keep at least one barcode (green) to recognise this label.", conflict: "Another template already recognises this label: {0}.",
+      not_found: "This label would not be recognised with these barcodes.", too_wide: "This template would also match another label: {0}. Use one more barcode.",
+      lost: "A barcode used for recognition is outside the frame or cut: {0}.", bad_pdf: "This file cannot be read: {0}.", bad_template: "Not valid: {0}.",
+      already_label: "This page is already a 4x6 label: it is printed as it is and needs no template.", too_big: "This file is too large (20 MB at most).", failed: "Something went wrong. See the container log.",
+      offline: "The server does not answer.", bad_request: "This request was refused.", forbidden: "Open this page with the local address of the container." },
+    fine: "This barcode is fine for the printer and may be hard to scan: {0}. A tighter frame makes it larger."
+  },
+  fr: {
+    title: "Modèles d'étiquettes 4x6", drop: "Déposez un bordereau ici (PDF, page entière)", choose: "Choisir un PDF",
+    privacy: "Le bordereau est lu sur votre propre machine et n'est pas gardé. Seule la position des codes-barres et du cadre est enregistrée.",
+    step1: "1. Placez le cadre sur l'étiquette", step2: "2. Vérifiez, nommez et enregistrez", top: "haut",
+    help: "Déplacez le cadre ou ses poignées (ou les flèches du clavier, avec Maj pour redimensionner). Cliquez sur un code-barres pour l'utiliser ou non pour reconnaître ce bordereau : les verts sont utilisés.",
+    turn: "Tourner l'étiquette", add: "Ajouter une 2e étiquette", remove: "Retirer ce cadre", next: "Page suivante", name: "Nom (transporteur, site, pays)", save: "Enregistrer",
+    list: "Modèles", share: "Téléchargez un modèle pour le partager : il ne contient aucune adresse, seulement des positions.", builtin: "inclus", yours: "à vous", replaces: "à vous, remplace celui inclus",
+    download: "Télécharger", remove2: "Supprimer", sure: "Supprimer ce modèle ?", test: "Mode test : rien n'est imprimé", print: "Impression active",
+    ready: "imprimante branchée", absent: "imprimante introuvable", reading: "Lecture de la page...", saved: "Enregistré. Ce bordereau est maintenant recadré tout seul à l'impression.",
+    known: "Déjà reconnu : {0}. Vous pouvez l'ajuster.", fresh: "Bordereau inconnu. Vérifiez le cadre proposé.", nocodes: "Aucun code-barres sur cette page : ce bordereau ne peut pas être reconnu, il sera toujours imprimé entier et réduit.",
+    good: "Les codes-barres restent lisibles après la coupe.", noname: "Donnez-lui un nom pour l'enregistrer.",
+    e: { no_barcode: "Gardez au moins un code-barres (vert) pour reconnaître ce bordereau.", conflict: "Un autre modèle reconnaît déjà ce bordereau : {0}.",
+      not_found: "Ce bordereau ne serait pas reconnu avec ces codes-barres.", too_wide: "Ce modèle reconnaîtrait aussi un autre bordereau : {0}. Utilisez un code-barres de plus.",
+      lost: "Un code-barres utilisé est hors du cadre ou coupé : {0}.", bad_pdf: "Ce fichier est illisible : {0}.", bad_template: "Non valable : {0}.",
+      already_label: "Cette page est déjà une étiquette 4x6 : elle s'imprime telle quelle, sans modèle.", too_big: "Ce fichier est trop lourd (20 Mo au maximum).", failed: "Une erreur est survenue. Voir le journal du conteneur.",
+      offline: "Le serveur ne répond pas.", bad_request: "Cette demande a été refusée.", forbidden: "Ouvrez cette page avec l'adresse locale du conteneur." },
+    fine: "Ce code-barres est fin pour l'imprimante et peut être difficile à scanner : {0}. Un cadre plus serré l'agrandit."
+  }
+};
+const $ = id => document.getElementById(id);
+let lang = (localStorage.getItem("lang") || navigator.language || "en").startsWith("fr") ? "fr" : "en";
+let info = null, S = null, active = 0, ask = 0, timer = 0, valid = false, notice = null;
+const t = (key, ...a) => (key.startsWith("e.") ? TEXT[lang].e[key.slice(2)] || TEXT[lang].e.failed : TEXT[lang][key]).replace(/\{(\d)\}/g, (_, i) => a[i] ?? "");
+
+async function api(path, body, method = "POST") {
+  let r;
+  try {
+    r = await fetch(path, body === undefined && method === "POST" ? {} : { method, headers: { "Content-Type": "application/json", "X-Label-Editor": "1" }, body: body && JSON.stringify(body) });
+  } catch { throw { error: "offline" }; }
+  const data = await r.json().catch(() => ({ error: "failed" }));
+  if (!r.ok) throw data;
+  return data;
+}
+function say(kind, key, ...args) { notice = key ? [kind, key, args] : null; showNotice(); }
+function showNotice() { $("notice").className = notice ? notice[0] : ""; $("notice").textContent = notice ? t(notice[1], ...notice[2]) : ""; }
+const failed = e => say("bad", "e." + (e.error || "failed"), e.detail);
+
+function texts() {
+  document.documentElement.lang = lang;
+  document.title = t("title");
+  document.querySelectorAll("[data-t]").forEach(n => { n.textContent = t(n.dataset.t); });
+  $("lang").textContent = lang === "fr" ? "English" : "Français";
+  showNotice(); showList(); if (S) { draw(); messages(); }
+}
+$("lang").onclick = () => { lang = lang === "fr" ? "en" : "fr"; localStorage.setItem("lang", lang); texts(); };
+
+// --- List of templates
+async function refresh() { try { info = await api("/api/templates"); showList(); } catch (e) { failed(e); } }
+function showList() {
+  if (!info) return;
+  $("status").textContent = [info.name, t(info.mode === "print" ? "print" : "test"), t(info.printer ? "ready" : "absent")].filter(Boolean).join(" · ");
+  $("list").replaceChildren(...info.templates.map(m => {
+    const li = document.createElement("li"), name = document.createElement("span"), kind = document.createElement("small"), get = document.createElement("button");
+    name.textContent = m.name; kind.textContent = t(m.builtin ? "builtin" : m.replaces ? "replaces" : "yours");
+    get.type = "button"; get.textContent = t("download");
+    get.onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([m.json], { type: "application/json" })); a.download = m.id + ".json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
+    li.append(name, kind, get);
+    if (!m.builtin) {
+      const del = document.createElement("button");
+      del.type = "button"; del.textContent = t("remove2");
+      del.onclick = async () => { if (confirm(t("sure"))) { try { await api("/api/templates/" + m.id, undefined, "DELETE"); } catch (e) { failed(e); } refresh(); } };
+      li.append(del);
+    }
+    return li;
+  }));
+}
+
+// --- Sample
+async function open(file) {
+  if (!file) return;
+  if (file.size > 20 * 1024 * 1024) return say("bad", "e.too_big");
+  const url = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(file); });
+  load(url.slice(url.indexOf(",") + 1), 0);
+}
+async function load(pdf, page) {
+  $("editor").hidden = true; S = null; say("", "reading");
+  const me = ++ask;
+  let r;
+  try { r = await api("/api/analyse", { pdf, page }); } catch (e) { if (me === ask) failed(e); return; }
+  if (me !== ask) return;
+  S = { ...r, pdf, number: page, problems: [], warnings: [] }; active = 0;
+  $("page").src = r.image; $("name").value = r.match ? r.match.name : ""; $("previews").replaceChildren();
+  $("editor").hidden = false; $("next").hidden = r.pages < 2;
+  if (!r.barcodes.length) say("warn", "nocodes"); else if (r.match) say("ok", "known", r.match.name); else say("", "fresh");
+  draw(); changed(0);
+}
+$("file").onchange = e => { open(e.target.files[0]); e.target.value = ""; };
+for (const kind of ["dragover", "dragleave", "drop"]) document.addEventListener(kind, e => {
+  e.preventDefault(); $("drop").classList.toggle("over", kind === "dragover");
+  if (kind === "drop") open(e.dataTransfer.files[0]);
+});
+$("next").onclick = () => load(S.pdf, (S.number + 1) % S.pages);
+
+// --- Frames
+const HANDLES = [[0, 0, "nwse"], [.5, 0, "ns"], [1, 0, "nesw"], [0, .5, "ew"], [1, .5, "ew"], [0, 1, "nesw"], [.5, 1, "ns"], [1, 1, "nwse"]];
+const SIDE = { 0: "t", 90: "l", 180: "b", 270: "r" }, MIN = .06;      // the side of the cut that becomes the top of the label
+function draw() {
+  $("sheet").querySelectorAll(".frame, .code").forEach(n => n.remove());
+  S.labels.forEach((l, i) => {
+    const f = document.createElement("div"), top = document.createElement("b");
+    f.className = "frame" + (i === active ? "" : " off"); f.tabIndex = 0; f.dataset.i = i; f.setAttribute("role", "group"); f.setAttribute("aria-label", t("step1") + " " + (i + 1));
+    top.className = SIDE[l.rotate]; top.textContent = t("top") + (S.labels.length > 1 ? " " + (i + 1) : "");
+    f.append(top, ...HANDLES.map(([x, y, c], h) => { const n = document.createElement("i"); n.dataset.h = h; n.style.cssText = "left:" + x * 100 + "%;top:" + y * 100 + "%;cursor:" + c + "-resize"; return n; }));
+    place(f, l.box);
+    f.onpointerdown = drag; f.onkeydown = keys;
+    $("sheet").append(f);
+  });
+  for (const c of S.barcodes) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "code"; b.textContent = c.type; b.setAttribute("aria-pressed", c.used); b.style.left = c.x * 100 + "%"; b.style.top = c.y * 100 + "%";
+    b.onclick = () => { c.used = !c.used; b.setAttribute("aria-pressed", c.used); changed(); };
+    $("sheet").append(b);
+  }
+  $("remove").disabled = S.labels.length < 2; $("add").disabled = S.labels.length > 3;
+}
+function place(f, b) { f.style.left = b[0] * 100 + "%"; f.style.top = b[1] * 100 + "%"; f.style.width = (b[2] - b[0]) * 100 + "%"; f.style.height = (b[3] - b[1]) * 100 + "%"; }
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+function moved(b, dx, dy, h) {
+  if (h === undefined) { dx = clamp(dx, -b[0], 1 - b[2]); dy = clamp(dy, -b[1], 1 - b[3]); return [b[0] + dx, b[1] + dy, b[2] + dx, b[3] + dy]; }
+  const [x, y] = HANDLES[h], n = [...b];
+  if (x === 0) n[0] = clamp(b[0] + dx, 0, b[2] - MIN); if (x === 1) n[2] = clamp(b[2] + dx, b[0] + MIN, 1);
+  if (y === 0) n[1] = clamp(b[1] + dy, 0, b[3] - MIN); if (y === 1) n[3] = clamp(b[3] + dy, b[1] + MIN, 1);
+  return n;
+}
+function drag(e) {
+  const i = +e.currentTarget.dataset.i, handle = e.target.dataset.h;
+  if (i !== active) { active = i; draw(); return; }
+  e.preventDefault();
+  const f = e.currentTarget, l = S.labels[i], start = l.box, r = $("sheet").getBoundingClientRect(), x = e.clientX, y = e.clientY;
+  f.focus(); f.setPointerCapture(e.pointerId);
+  f.onpointermove = m => { l.box = moved(start, (m.clientX - x) / r.width, (m.clientY - y) / r.height, handle === undefined ? undefined : +handle); place(f, l.box); };
+  f.onpointerup = f.onpointercancel = () => { f.onpointermove = f.onpointerup = f.onpointercancel = null; if (l.box !== start) changed(); };
+}
+function keys(e) {
+  const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (!d) return;
+  e.preventDefault(); active = +e.currentTarget.dataset.i;
+  const l = S.labels[active];
+  l.box = moved(l.box, d[0] * .004, d[1] * .004, e.shiftKey ? 7 : undefined); place(e.currentTarget, l.box); changed();
+}
+$("turn").onclick = () => { const l = S.labels[active]; l.rotate = (l.rotate + 90) % 360; draw(); changed(0); };
+$("add").onclick = () => { const l = S.labels[active], b = l.box, w = b[2] - b[0]; S.labels.push({ box: moved(b, b[2] + w <= 1 ? w : b[0] >= w ? -w : .05, 0), rotate: l.rotate }); active = S.labels.length - 1; draw(); changed(0); };
+$("remove").onclick = () => { S.labels.splice(active, 1); active = 0; draw(); changed(0); };
+
+// --- Preview and save
+const wanted = () => ({ pdf: S.pdf, page: S.number, turns: S.turns, id: S.match ? S.match.id : "", template: {
+  name: $("name").value.trim() || "-", page: S.page, labels: S.labels, barcodes: S.barcodes.filter(c => c.used).map(({ type, length, x, y, angle }) => ({ type, length, x, y, angle })) } });
+function changed(wait = 350) { valid = false; $("save").disabled = true; $("previews").classList.add("busy"); clearTimeout(timer); timer = setTimeout(preview, wait); }
+async function preview() {
+  const me = ++ask;
+  let r;
+  try { r = await api("/api/preview", wanted()); } catch (e) { if (me !== ask) return; r = { images: null, problems: [{ code: e.error || "failed", detail: e.detail }], warnings: [] }; }
+  if (me !== ask || !S) return;
+  if (r.images) $("previews").replaceChildren(...r.images.map((src, i) => { const n = new Image(); n.src = src; n.alt = "4x6 (" + (i + 1) + ")"; return n; }));
+  $("previews").classList.remove("busy");
+  S.problems = r.problems; S.warnings = r.warnings; valid = !r.problems.length;
+  messages();
+}
+function messages() {
+  const rows = S.problems.map(p => ["bad", t("e." + p.code, p.detail)]).concat(S.warnings.map(w => ["warn", t("fine", w)]));
+  if (valid && !S.warnings.length) rows.push(["ok", t("good")]);
+  if (valid && !$("name").value.trim()) rows.push(["", t("noname")]);
+  $("messages").replaceChildren(...rows.map(([kind, text]) => { const li = document.createElement("li"); li.className = kind; li.textContent = text; return li; }));
+  $("save").disabled = !valid || !$("name").value.trim();
+}
+$("name").oninput = () => { if (valid) messages(); };
+$("save").onclick = async () => {
+  $("save").disabled = true;
+  try { await api("/api/templates", wanted()); $("editor").hidden = true; S = null; say("ok", "saved"); scrollTo(0, 0); } catch (e) { failed(e); if (S) messages(); }
+  refresh();
+};
+texts(); refresh();
+</script>
+</body>
+</html>

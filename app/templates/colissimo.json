@@ -1,0 +1,11 @@
+{
+  "name": "Colissimo (Vinted, Leboncoin)",
+  "page": "landscape",
+  "barcodes": [
+    {"type": "Code128", "length": 28, "x": 0.235, "y": 0.645, "angle": 0},
+    {"type": "Aztec", "length": 0, "x": 0.345, "y": 0.395, "angle": 0}
+  ],
+  "labels": [
+    {"box": [0, 0, 0.5, 1], "rotate": 0}
+  ]
+}

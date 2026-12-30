@@ -1,0 +1,11 @@
+{
+  "name": "Mondial Relay / InPost, France (Vinted, Leboncoin, eBay)",
+  "page": "portrait",
+  "barcodes": [
+    {"type": "Code128", "length": 26, "x": 0.27, "y": 0.075, "angle": 0},
+    {"type": "DataMatrix", "length": 26, "x": 0.38, "y": 0.37, "angle": 0}
+  ],
+  "labels": [
+    {"box": [0, 0, 0.5336, 0.5594], "rotate": 0}
+  ]
+}

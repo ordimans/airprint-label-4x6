@@ -1,0 +1,10 @@
+[server]
+host-name=@HOST@
+use-ipv4=yes
+use-ipv6=no
+allow-interfaces=eth0
+[publish]
+publish-workstation=no
+publish-hinfo=no
+[reflector]
+enable-reflector=no

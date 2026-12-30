@@ -1,0 +1,45 @@
+# All settings are in .env (copy .env.example). Stopping this container is enough to go back to how things were.
+services:
+  airprint-label:
+    build: .
+    image: airprint-label-4x6
+    container_name: airprint-label
+    hostname: ${HOST_NAME:-airprint-label}
+    init: true
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-Etc/UTC}
+      MODE: ${MODE:-test}
+      PRINTER_NAME: ${PRINTER_NAME:-Label 4x6}
+      DEFAULT_SHEET: ${DEFAULT_SHEET:-a4}
+      WEB: ${WEB:-on}
+      WEB_PORT: ${WEB_PORT:-8080}
+      DPI: ${DPI:-203}
+      DENSITY: ${DENSITY:-8}
+      GAP_MM: ${GAP_MM:-3}
+      USB_DEVICE: ${USB_DEVICE:-}
+    volumes:
+      - /dev/usb:/dev/usb
+      - ./data:/data                       # your templates, the TLS certificate and the test images
+    device_cgroup_rules:
+      - "c 180:* rmw"                      # USB printers only
+    tmpfs:
+      - /spool                             # documents stay in memory
+    sysctls:
+      net.ipv6.conf.lo.disable_ipv6: 0     # ippeveprinter wants an IPv6 address: only ::1
+    networks:
+      lan:
+        ipv4_address: ${IP_ADDRESS:?set IP_ADDRESS in .env}
+    mem_limit: 1g
+    logging:
+      driver: json-file
+      options: {max-size: "2m", max-file: "2"}
+networks:
+  lan:
+    driver: macvlan
+    driver_opts:
+      parent: ${LAN_INTERFACE:-eth0}
+    ipam:
+      config:
+        - subnet: ${LAN_SUBNET:-192.168.1.0/24}
+          gateway: ${LAN_GATEWAY:-192.168.1.1}

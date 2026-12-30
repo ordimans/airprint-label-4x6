@@ -1,0 +1,4 @@
+pillow==13.0.0
+pypdf==7.4.2
+reportlab==5.2.0
+zxing-cpp==3.2.3

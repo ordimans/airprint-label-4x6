@@ -1,0 +1,12 @@
+{
+  "name": "Mondial Relay + An Post, Ireland: two labels (Vinted)",
+  "page": "portrait",
+  "barcodes": [
+    {"type": "Code128", "length": 26, "x": 0.255, "y": 0.5, "angle": 0},
+    {"type": "Code128", "length": 13, "x": 0.74, "y": 0.87, "angle": 0}
+  ],
+  "labels": [
+    {"box": [0, 0.4157, 0.5, 1], "rotate": 0},
+    {"box": [0.5, 0.4157, 1, 1], "rotate": 0}
+  ]
+}

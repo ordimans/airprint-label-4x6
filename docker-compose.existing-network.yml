@@ -1,0 +1,11 @@
+# For a machine that already has a macvlan network (Pi-hole, Home Assistant...): Docker accepts only one per network card.
+# In .env: COMPOSE_FILE=docker-compose.existing-network.yml and LAN_NETWORK=its name (docker network ls).
+services:
+  airprint-label:
+    extends:
+      file: docker-compose.yml
+      service: airprint-label
+networks:
+  lan:
+    external: true
+    name: ${LAN_NETWORK:?set LAN_NETWORK in .env}

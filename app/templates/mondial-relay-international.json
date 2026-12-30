@@ -1,0 +1,11 @@
+{
+  "name": "Mondial Relay outside France: BE, ES, IT, NL (Vinted)",
+  "page": "portrait",
+  "barcodes": [
+    {"type": "Code128", "length": 26, "x": 0.785, "y": 0.785, "angle": 90},
+    {"type": "DataMatrix", "length": 26, "x": 0.365, "y": 0.865, "angle": 90}
+  ],
+  "labels": [
+    {"box": [0.1092, 0.6152, 0.8622, 0.9703], "rotate": 270}
+  ]
+}

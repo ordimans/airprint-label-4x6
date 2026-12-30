@@ -1,0 +1,11 @@
+{
+  "name": "DHL Express (Vinted)",
+  "page": "landscape",
+  "barcodes": [
+    {"type": "Code128", "length": 17, "x": 0.265, "y": 0.645, "angle": 0},
+    {"type": "Code128", "length": 21, "x": 0.265, "y": 0.855, "angle": 0}
+  ],
+  "labels": [
+    {"box": [0, 0, 0.4751, 1], "rotate": 0}
+  ]
+}

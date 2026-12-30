@@ -1,0 +1,11 @@
+{
+  "name": "Colissimo (eBay)",
+  "page": "portrait",
+  "barcodes": [
+    {"type": "Code128", "length": 28, "x": 0.26, "y": 0.352, "angle": 0},
+    {"type": "Aztec", "length": 0, "x": 0.405, "y": 0.192, "angle": 0}
+  ],
+  "labels": [
+    {"box": [0.0403, 0.0333, 0.4857, 0.4418], "rotate": 0}
+  ]
+}

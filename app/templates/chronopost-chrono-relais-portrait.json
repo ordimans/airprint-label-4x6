@@ -1,0 +1,12 @@
+{
+  "name": "Chronopost Chrono Relais, portrait page (Vinted)",
+  "page": "portrait",
+  "barcodes": [
+    {"type": "Code128", "length": 28, "x": 0.235, "y": 0.795, "angle": 90},
+    {"type": "Aztec", "length": 0, "x": 0.535, "y": 0.92, "angle": 0}
+  ],
+  "labels": [
+    {"box": [0, 0.5891, 1, 1], "rotate": 270}
+  ],
+  "equivalent": ["chronopost-shop2shop-landscape"]
+}
